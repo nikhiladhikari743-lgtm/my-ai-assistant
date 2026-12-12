@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Assistant</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101522;
+  color: white;
+}
+header {
+  padding: 18px;
+  background: #202c45;
+  text-align: center;
+  font-size: 24px;
+}
+#chat {
+  height: 70vh;
+  overflow-y: auto;
+  padding: 15px;
+}
+.message {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 12px;
+  max-width: 80%;
+  line-height: 1.5;
+}
+.user {
+  background: #1769aa;
+  margin-left: auto;
+}
+.ai {
+  background: #30394d;
+  margin-right: auto;
+}
+.controls {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  background: #202c45;
+  padding: 10px;
+  box-sizing: border-box;
+}
+input {
+  flex: 1;
+  padding: 13px;
+  border-radius: 20px;
+  border: none;
+}
+button {
+  padding: 12px;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  margin-left: 5px;
+}
+</style>
+</head>
+<body>
+
+<header>✨ My AI Assistant</header>
+
+<div id="chat">
+<div class="message ai">
+Hello! I am your AI assistant. How can I help you?
+</div>
+</div>
+
+<div class="controls">
+<input id="input" placeholder="Ask me anything...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+
+function addMessage(text, type) {
+  let div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage() {
+  let input = document.getElementById("input");
+  let question = input.value.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+  input.value = "";
+
+  addMessage("Please connect an AI API to get an intelligent answer.", "ai");
+}
+
+document.getElementById("input").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
